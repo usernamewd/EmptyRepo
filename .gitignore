@@ -1,0 +1,21 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Android NDK
+obj/
+libs/
+
+# Ignore downloaded WAD (not for distribution in repo)
+app/src/main/assets/doom1.wad
