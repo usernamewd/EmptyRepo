@@ -164,29 +164,5 @@ void DG_SetWindowTitle(const char *title)
     LOGI("Window title: %s", title ? title : "(null)");
 }
 
-// ==================================================================
-// Stub sound/music functions
-// DOOM's i_sound.c and i_sdlmusic.c would normally call SDL — on
-// Android we silence them all.  The __attribute__((weak)) lets real
-// implementations (if any) override these.
-// ==================================================================
-
-void I_InitSound(int use_sfx_prefix)   { (void)use_sfx_prefix; }
-void I_ShutdownSound(void)             {}
-void I_UpdateSound(void)               {}
-int  I_SoundIsPlaying(int h)           { (void)h; return 0; }
-int  I_StartSound(int id, int ch, int vol, int sep)
-     { (void)id;(void)ch;(void)vol;(void)sep; return 0; }
-void I_StopSound(int h)                { (void)h; }
-void I_UpdateSoundParams(int h, int v, int s) { (void)h;(void)v;(void)s; }
-void I_SetChannels(void)               {}
-
-void I_InitMusic(void)                 {}
-void I_ShutdownMusic(void)             {}
-void I_SetMusicVolume(int vol)         { (void)vol; }
-void I_PauseSong(int h)                { (void)h; }
-void I_ResumeSong(int h)               { (void)h; }
-int  I_RegisterSong(void *data, int l) { (void)data;(void)l; return 0; }
-void I_PlaySong(int h, int loop)       { (void)h;(void)loop; }
-void I_StopSong(int h)                 { (void)h; }
-void I_UnRegisterSong(int h)           { (void)h; }
+// Sound/music stubs live entirely in doomgeneric/doom/i_sound.c —
+// no definitions here to avoid duplicate symbol linker errors.
